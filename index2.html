@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bareilly to Harsil Valley | Travel Guide</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<style>
+:root {
+    --primary: #176b55;
+    --dark: #17352d;
+    --light: #f4f8f5;
+    --accent: #e6a94c;
+    --text: #596b63;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background: #fff;
+}
+
+h1,h2,h3,h4 {
+    font-family: 'Playfair Display', serif;
+}
+
+.navbar {
+    background: white;
+    padding: 17px 0;
+    box-shadow: 0 3px 20px rgba(0,0,0,.05);
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 0 9px;
+}
+
+.btn-main {
+    background: var(--primary);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 7px;
+    border: 0;
+    font-weight: 600;
+}
+
+.btn-main:hover {
+    background: var(--dark);
+    color: white;
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg,rgba(8,35,27,.82),rgba(8,35,27,.15)),
+    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=90')
+    center/cover;
+    color: white;
+}
+
+.hero-content { max-width: 720px; }
+
+.hero-tag {
+    background: rgba(255,255,255,.17);
+    border: 1px solid rgba(255,255,255,.4);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    display: inline-block;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(42px,6vw,76px);
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e7eee9;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.hero-stats strong {
+    display: block;
+    font-size: 24px;
+}
+
+.hero-stats span {
+    font-size: 12px;
+    color: #dce9e1;
+}
+
+.section-padding { padding: 85px 0; }
+
+.section-subtitle {
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(30px,4vw,43px);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    color: var(--text);
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.info-card {
+    padding: 25px;
+    border: 1px solid #e9efeb;
+    border-radius: 12px;
+    background: white;
+    height: 100%;
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,.08);
+}
+
+.info-icon {
+    width: 52px;
+    height: 52px;
+    background: #eaf4ee;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.info-card h4 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.bg-light-green { background: var(--light); }
+
+.route-box {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e8eee9;
+}
+
+.route-line {
+    border-left: 2px dashed #9bbbad;
+    margin-left: 11px;
+    padding: 0 0 28px 28px;
+    position: relative;
+}
+
+.route-line:last-child { padding-bottom: 0; }
+
+.route-line:before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 5px solid var(--primary);
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    left: -11px;
+    top: 0;
+}
+
+.route-line h5 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.route-line p {
+    font-size: 13px;
+    color: var(--text);
+}
+
+.travel-card {
+    border: 0;
+    border-radius: 13px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 5px 25px rgba(0,0,0,.06);
+}
+
+.travel-card img {
+    height: 235px;
+    width: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.travel-card:hover img { transform: scale(1.04); }
+
+.travel-card .card-body { padding: 22px; }
+
+.travel-card h4 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.travel-card p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.day-number {
+    display: inline-block;
+    background: #e9f3ed;
+    color: var(--primary);
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.itinerary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e9efeb;
+    height: 100%;
+}
+
+.itinerary-card h4 { font-size: 20px; }
+
+.itinerary-card p,
+.itinerary-card li {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.itinerary-card ul { padding-left: 18px; }
+
+.budget-card {
+    background: white;
+    border-radius: 14px;
+    padding: 30px;
+    border: 1px solid #e9efeb;
+}
+
+.budget-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf0ed;
+    font-size: 14px;
+}
+
+.budget-total {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.season-card {
+    padding: 23px;
+    border-radius: 12px;
+    background: white;
+    height: 100%;
+    border: 1px solid #e8eee9;
+}
+
+.season-card h5 { font-weight: 700; }
+
+.season-card p {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.cta-section {
+    background: linear-gradient(100deg,#123d30,#23765b);
+    color: white;
+    border-radius: 18px;
+    padding: 55px 35px;
+}
+
+footer {
+    background: #112c24;
+    color: white;
+    padding: 55px 0 20px;
+}
+
+footer p, footer a {
+    color: #b9c9c0;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+footer a:hover { color: white; }
+
+@media(max-width:767px) {
+    .hero { min-height: 600px; }
+    .hero-stats { gap: 18px; flex-wrap: wrap; }
+    .section-padding { padding: 60px 0; }
+    .cta-section { padding: 35px 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container">
+<a class="navbar-brand" href="#">Himalayan<span class="text-warning">.</span>Trips</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="#overview">Overview</a></li>
+<li class="nav-item"><a class="nav-link" href="#route">Route</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#itinerary">Itinerary</a></li>
+<li class="nav-item"><a class="nav-link" href="#budget">Budget</a></li>
+<li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+<a href="#contact" class="btn btn-main">Plan Your Trip</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<span class="hero-tag"><i class="bi bi-geo-alt"></i> Uttarakhand, India</span>
+
+<h1>Discover The Hidden Paradise Of Harsil Valley</h1>
+
+<p>
+A beautiful Himalayan road trip from Bareilly to Harsil.
+Explore peaceful villages, flowing rivers, snow-covered mountains
+and breathtaking natural landscapes.
+</p>
+
+<div class="d-flex flex-wrap gap-3 mt-4">
+<a href="#itinerary" class="btn btn-main">Explore Trip <i class="bi bi-arrow-right"></i></a>
+<a href="#places" class="btn btn-outline-light px-4 py-3">Discover Places</a>
+</div>
+
+<div class="hero-stats">
+<div><strong>568 KM</strong><span>Approx. Road Distance</span></div>
+<div><strong>6 Days</strong><span>Recommended Trip</span></div>
+<div><strong>5 Nights</strong><span>Accommodation</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section-padding" id="overview">
+<div class="container">
+<div class="text-center mb-5">
+<div class="section-subtitle">Welcome to Harsil</div>
+<h2 class="section-title">Your Himalayan Adventure Begins Here</h2>
+<p class="section-desc mx-auto">
+Harsil Valley is a peaceful Himalayan destination known for its
+beautiful forests, apple orchards, traditional villages and the
+crystal-clear Bhagirathi River.
+</p>
+</div>
+
+<div class="row g-4">
+<div class="col-md-3 col-6">
+<div class="info-card">
+<div class="info-icon"><i class="bi bi-car-front"></i></div>
+<h4>Road Trip</h4>
+<p>Scenic mountain journey from Bareilly.</p>
+</div>
+</div>
+<div class="col-md-3 col-6">
+<div class="info-card">
+<div class="info-icon"><i class="bi bi-snow"></i></div>
+<h4>Snow Views</h4>
+<p>Enjoy winter landscapes when conditions permit.</p>
+</div>
+</div>
+<div class="col-md-3 col-6">
+<div class="info-card">
+<div class="info-icon"><i class="bi bi-tree"></i></div>
+<h4>Nature</h4>
+<p>Explore forests, rivers and mountain valleys.</p>
+</div>
+</div>
+<div class="col-md-3 col-6">
+<div class="info-card">
+<div class="info-icon"><i class="bi bi-camera"></i></div>
+<h4>Photography</h4>
+<p>Capture beautiful Himalayan scenery.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ROUTE -->
+<section class="section-padding bg-light-green" id="route">
+<div class="container">
+<div class="row align-items-center g-5">
+<div class="col-lg-5">
+<div class="section-subtitle">Travel Route</div>
+<h2 class="section-title">Bareilly To Harsil Valley</h2>
+<p class="section-desc">
+Follow this beautiful mountain route through Rishikesh,
+Chamba and Uttarkashi to reach Harsil.
+</p>
+
+<div class="route-box mt-4">
+<div class="route-line">
+<h5>Bareilly</h5>
+<p>Your starting point.</p>
+</div>
+<div class="route-line">
+<h5>Rishikesh</h5>
+<p>Approx. 304 km from Bareilly.</p>
+</div>
+<div class="route-line">
+<h5>Chamba</h5>
+<p>Approx. 77 km from Rishikesh.</p>
+</div>
+<div class="route-line">
+<h5>Uttarkashi</h5>
+<p>Approx. 98 km from Chamba.</p>
+</div>
+<div class="route-line">
+<h5>Harsil Valley</h5>
+<p>Approx. 89 km from Uttarkashi.</p>
+</div>
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow">
+<iframe
+src="https://www.google.com/maps?q=Bareilly+to+Harsil+Valley&output=embed"
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PLACES -->
+<section class="section-padding" id="places">
+<div class="container">
+<div class="text-center mb-5">
+<div class="section-subtitle">Explore Harsil</div>
+<h2 class="section-title">Popular Tourist Attractions</h2>
+<p class="section-desc mx-auto">Explore the beautiful destinations around Harsil Valley.</p>
+</div>
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="Harsil Valley">
+<div class="card-body">
+<h4>Harsil Village</h4>
+<p>Enjoy peaceful mountain views, river walks and beautiful forests.</p>
+<a href="https://www.google.com/maps/search/Harsil+Village" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=85" alt="Mountain Village">
+<div class="card-body">
+<h4>Mukhba Village</h4>
+<p>Discover traditional Himalayan architecture and local culture.</p>
+<a href="https://www.google.com/maps/search/Mukhba+Village" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=85" alt="Mountain">
+<div class="card-body">
+<h4>Gangotri Dham</h4>
+<p>A famous Himalayan pilgrimage destination. Check seasonal access.</p>
+<a href="https://www.google.com/maps/search/Gangotri+Temple" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=85" alt="Forest">
+<div class="card-body">
+<h4>Bagori Village</h4>
+<p>Explore traditional wooden homes and the local mountain lifestyle.</p>
+<a href="https://www.google.com/maps/search/Bagori+Village+Harsil" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85" alt="Mountain lake">
+<div class="card-body">
+<h4>Gangnani</h4>
+<p>Visit natural hot springs and enjoy beautiful mountain scenery.</p>
+<a href="https://www.google.com/maps/search/Gangnani+Uttarakhand" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=85" alt="Nature">
+<div class="card-body">
+<h4>Dharali</h4>
+<p>Discover the beautiful mountain surroundings and village scenery. Verify current access.</p>
+<a href="https://www.google.com/maps/search/Dharali+Uttarakhand" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ITINERARY -->
+<section class="section-padding bg-light-green" id="itinerary">
+<div class="container">
+<div class="text-center mb-5">
+<div class="section-subtitle">Your Travel Schedule</div>
+<h2 class="section-title">6 Days / 5 Nights Itinerary</h2>
+<p class="section-desc mx-auto">A comfortable itinerary to explore Harsil and nearby destinations.</p>
+</div>
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="itinerary-card">
+<span class="day-number">DAY 01</span>
+<h4>Bareilly To Rishikesh</h4>
+<p>Start early from Bareilly. Reach Rishikesh, explore Ram Jhula and enjoy Ganga Aarti.</p>
+<ul><li>Approx. 304 km</li><li>Overnight: Rishikesh</li></ul>
+</div>
+</div>
+<div class="col-md-4">
+<div class="itinerary-card">
+<span class="day-number">DAY 02</span>
+<h4>Rishikesh To Harsil</h4>
+<p>Drive through Chamba and Uttarkashi. Enjoy beautiful Himalayan roads and reach Harsil.</p>
+<ul><li>Approx. 264 km</li><li>Overnight: Harsil</li></ul>
+</div>
+</div>
+<div class="col-md-4">
+<div class="itinerary-card">
+<span class="day-number">DAY 03</span>
+<h4>Explore Harsil</h4>
+<p>Explore Harsil village, Bagori, river views, forests and traditional architecture.</p>
+<ul><li>Local sightseeing</li><li>Overnight: Harsil</li></ul>
+</div>
+</div>
+<div class="col-md-4">
+<div class="itinerary-card">
+<span class="day-number">DAY 04</span>
+<h4>Mukhba & Gangotri</h4>
+<p>Visit Mukhba village and Gangotri if the road and temple access are officially open.</p>
+<ul><li>Local sightseeing</li><li>Overnight: Harsil</li></ul>
+</div>
+</div>
+<div class="col-md-4">
+<div class="itinerary-card">
+<span class="day-number">DAY 05</span>
+<h4>Harsil To Uttarkashi</h4>
+<p>Enjoy the mountain drive, stop at Gangnani if accessible and explore Uttarkashi.</p>
+<ul><li>Approx. 89 km</li><li>Overnight: Uttarkashi</li></ul>
+</div>
+</div>
+<div class="col-md-4">
+<div class="itinerary-card">
+<span class="day-number">DAY 06</span>
+<h4>Return To Bareilly</h4>
+<p>Start early from Uttarkashi and drive back via Chamba and Rishikesh.</p>
+<ul><li>Approx. 303 km to Rishikesh, then onward</li><li>Trip completed</li></ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BUDGET -->
+<section class="section-padding" id="budget">
+<div class="container">
+<div class="row align-items-center g-5">
+<div class="col-lg-6">
+<div class="section-subtitle">Trip Cost Estimation</div>
+<h2 class="section-title">Plan Your Travel Budget</h2>
+<p class="section-desc">Estimated cost for two people travelling by their own car for six days and five nights.</p>
+
+<div class="budget-card mt-4">
+<div class="budget-row"><span>Fuel</span><strong>₹7,000 – 10,000</strong></div>
+<div class="budget-row"><span>Accommodation</span><strong>₹6,000 – 10,000</strong></div>
+<div class="budget-row"><span>Food & Meals</span><strong>₹3,000 – 5,000</strong></div>
+<div class="budget-row"><span>Parking & Misc.</span><strong>₹1,000 – 2,000</strong></div>
+<div class="budget-row"><span>Emergency Buffer</span><strong>₹2,000 – 3,000</strong></div>
+<div class="d-flex justify-content-between align-items-center mt-4">
+<strong>Total Estimated</strong>
+<span class="budget-total">₹19K – 30K</span>
+</div>
+<p class="mt-3 mb-0 small text-muted">Indicative estimates, not live quotations.</p>
+</div>
+</div>
+
+<div class="col-lg-6">
+<img class="img-fluid rounded-4 shadow" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=85" alt="Mountain landscape">
+</div>
+</div>
+</div>
+</section>
+
+<!-- BEST TIME -->
+<section class="section-padding bg-light-green">
+<div class="container">
+<div class="text-center mb-5">
+<div class="section-subtitle">Travel Season</div>
+<h2 class="section-title">Best Time To Visit Harsil</h2>
+</div>
+
+<div class="row g-4">
+<div class="col-md-3 col-6">
+<div class="season-card">
+<i class="bi bi-flower1 fs-2 text-success"></i>
+<h5 class="mt-3">April – June</h5>
+<p>Pleasant weather, greenery and sightseeing.</p>
+</div>
+</div>
+<div class="col-md-3 col-6">
+<div class="season-card">
+<i class="bi bi-cloud-rain fs-2 text-primary"></i>
+<h5 class="mt-3">July – August</h5>
+<p>Monsoon season. Landslide and road closure risks.</p>
+</div>
+</div>
+<div class="col-md-3 col-6">
+<div class="season-card">
+<i class="bi bi-sun fs-2 text-warning"></i>
+<h5 class="mt-3">September – October</h5>
+<p>Clear mountain views and beautiful autumn scenery.</p>
+</div>
+</div>
+<div class="col-md-3 col-6">
+<div class="season-card">
+<i class="bi bi-snow2 fs-2 text-info"></i>
+<h5 class="mt-3">November – March</h5>
+<p>Winter scenery, freezing weather and possible road closures.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TRAVEL TIPS -->
+<section class="section-padding">
+<div class="container">
+<div class="row g-5">
+<div class="col-lg-6">
+<div class="section-subtitle">Travel Essentials</div>
+<h2 class="section-title">Important Travel Tips</h2>
+<p class="section-desc">Prepare yourself before starting your Himalayan road trip.</p>
+</div>
+<div class="col-lg-6">
+<div class="row g-3">
+<div class="col-6"><div class="info-card"><i class="bi bi-backpack fs-3 text-success"></i><h5 class="mt-3">Warm Clothes</h5><p>Carry jackets, gloves and thermals.</p></div></div>
+<div class="col-6"><div class="info-card"><i class="bi bi-car-front fs-3 text-success"></i><h5 class="mt-3">Vehicle Check</h5><p>Check tyres, brakes and battery.</p></div></div>
+<div class="col-6"><div class="info-card"><i class="bi bi-cash fs-3 text-success"></i><h5 class="mt-3">Cash</h5><p>Carry sufficient cash for remote areas.</p></div></div>
+<div class="col-6"><div class="info-card"><i class="bi bi-shield-check fs-3 text-success"></i><h5 class="mt-3">Safety</h5><p>Check road and weather conditions.</p></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="container mb-5" id="contact">
+<div class="cta-section text-center">
+<h2 class="display-5 mb-3">Ready For Your Himalayan Journey?</h2>
+<p class="mb-4 text-white-50">Plan your Bareilly to Harsil Valley road trip and experience the beauty of Uttarakhand.</p>
+<a href="https://www.google.com/maps/dir/Bareilly/Harsil+Valley/" target="_blank" class="btn btn-light px-4 py-3 fw-bold">
+Get Driving Directions <i class="bi bi-arrow-right"></i>
+</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row g-4">
+<div class="col-lg-5">
+<h3 class="text-white">Himalayan.Trips</h3>
+<p class="mt-3">Your travel companion for exploring the beautiful Himalayan destinations of Uttarakhand.</p>
+</div>
+<div class="col-lg-3">
+<h5>Quick Links</h5>
+<p class="mt-3"><a href="#overview">Overview</a></p>
+<p><a href="#places">Tourist Places</a></p>
+<p><a href="#itinerary">Travel Itinerary</a></p>
+<p><a href="#budget">Trip Budget</a></p>
+</div>
+<div class="col-lg-4">
+<h5>Useful Information</h5>
+<p class="mt-3"><a href="https://uttarkashi.nic.in/" target="_blank">Uttarkashi District Administration</a></p>
+<p><a href="https://uttarakhandtourism.gov.in/" target="_blank">Uttarakhand Tourism</a></p>
+<p><a href="https://www.google.com/maps" target="_blank">Google Maps</a></p>
+</div>
+</div>
+<hr class="border-secondary mt-4">
+<div class="text-center pt-2">
+<p class="mb-0">© 2026 Himalayan Trips. Travel responsibly.</p>
+</div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

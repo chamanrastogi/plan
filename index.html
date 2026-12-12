@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bareilly to Dehradun - Complete Travel Guide</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #176b55;
+    --dark: #17352d;
+    --light: #f3f8f5;
+    --accent: #e7ac50;
+    --text: #66766e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+}
+
+h1,h2,h3,h4,h5 {
+    font-family: 'Playfair Display', serif;
+}
+
+.navbar {
+    padding: 16px 0;
+    background: white;
+    box-shadow: 0 3px 20px rgba(0,0,0,.05);
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-link {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 8px;
+}
+
+.btn-main {
+    background: var(--primary);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 24px;
+    font-weight: 600;
+}
+
+.btn-main:hover {
+    background: var(--dark);
+    color: white;
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg,rgba(10,35,28,.85),rgba(10,35,28,.20)),
+    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=90')
+    center/cover;
+    color: white;
+}
+
+.hero-content { max-width: 720px; }
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.17);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(42px,6vw,76px);
+    line-height: 1.12;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e5eee9;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-stats strong {
+    display: block;
+    font-size: 25px;
+}
+
+.hero-stats span {
+    font-size: 12px;
+    color: #d7e4dc;
+}
+
+.section-padding { padding: 85px 0; }
+
+.section-subtitle {
+    color: var(--primary);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(30px,4vw,43px);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    color: var(--text);
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.bg-light-green { background: var(--light); }
+
+.info-card {
+    height: 100%;
+    background: white;
+    border: 1px solid #e9efeb;
+    border-radius: 12px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.07);
+}
+
+.info-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf4ee;
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.info-card h4 { font-size: 19px; }
+
+.info-card p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.travel-card {
+    height: 100%;
+    border: none;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,.06);
+}
+
+.travel-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.travel-card:hover img { transform: scale(1.04); }
+
+.travel-card .card-body { padding: 22px; }
+
+.travel-card h4 { font-size: 20px; }
+
+.travel-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.route-box {
+    background: white;
+    border-radius: 14px;
+    padding: 30px;
+    border: 1px solid #e9efeb;
+}
+
+.route-line {
+    position: relative;
+    margin-left: 11px;
+    padding: 0 0 27px 28px;
+    border-left: 2px dashed #9bbbad;
+}
+
+.route-line:last-child { padding-bottom: 0; }
+
+.route-line:before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    left: -11px;
+    top: 0;
+    background: white;
+    border: 5px solid var(--primary);
+    border-radius: 50%;
+}
+
+.route-line h5 { font-size: 17px; font-weight: 700; }
+
+.route-line p { color: var(--text); font-size: 13px; }
+
+.itinerary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e9efeb;
+    height: 100%;
+}
+
+.day-number {
+    background: #e9f3ed;
+    color: var(--primary);
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.itinerary-card h4 { font-size: 20px; }
+
+.itinerary-card p,
+.itinerary-card li {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.itinerary-card ul { padding-left: 18px; }
+
+.budget-card {
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #e9efeb;
+}
+
+.budget-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf0ed;
+    font-size: 14px;
+}
+
+.budget-total {
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.season-card {
+    background: white;
+    padding: 23px;
+    height: 100%;
+    border-radius: 12px;
+    border: 1px solid #e8eee9;
+}
+
+.season-card p {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.cta-section {
+    background: linear-gradient(100deg,#123d30,#23765b);
+    color: white;
+    border-radius: 18px;
+    padding: 55px 30px;
+}
+
+footer {
+    background: #112c24;
+    color: white;
+    padding: 55px 0 20px;
+}
+
+footer p, footer a {
+    color: #b9c9c0;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+footer a:hover { color: white; }
+
+@media(max-width:767px) {
+    .hero { min-height: 590px; }
+    .hero-stats { gap: 20px; }
+    .section-padding { padding: 60px 0; }
+    .cta-section { padding: 35px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container">
+
+<a class="navbar-brand" href="#">Himalayan<span class="text-warning">.</span>Trips</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="#overview">Overview</a></li>
+<li class="nav-item"><a class="nav-link" href="#route">Route</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#itinerary">Itinerary</a></li>
+<li class="nav-item"><a class="nav-link" href="#budget">Budget</a></li>
+<li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+<a href="#contact" class="btn btn-main">Plan Your Trip</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+
+<span class="hero-tag">
+<i class="bi bi-geo-alt"></i> Dehradun, Uttarakhand, India
+</span>
+
+<h1>Explore The Beautiful City Of Dehradun</h1>
+
+<p>
+Plan an unforgettable road trip from Bareilly to Dehradun.
+Discover waterfalls, caves, temples, beautiful gardens,
+mountain views and the charm of Uttarakhand.
+</p>
+
+<div class="d-flex flex-wrap gap-3 mt-4">
+<a href="#itinerary" class="btn btn-main">Explore Trip <i class="bi bi-arrow-right"></i></a>
+<a href="#places" class="btn btn-outline-light px-4 py-3">Discover Places</a>
+</div>
+
+<div class="hero-stats">
+<div><strong>Approx. 280 KM</strong><span>Road Distance</span></div>
+<div><strong>5–6 Hours</strong><span>Estimated Driving</span></div>
+<div><strong>4 Days</strong><span>Recommended Trip</span></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section-padding" id="overview">
+<div class="container">
+
+<div class="text-center mb-5">
+<div class="section-subtitle">Welcome to Dehradun</div>
+<h2 class="section-title">Discover The Capital Of Uttarakhand</h2>
+<p class="section-desc mx-auto">
+Dehradun is a beautiful city nestled in the Doon Valley,
+surrounded by the Shivalik and Himalayan mountain ranges.
+It is famous for waterfalls, caves, temples, educational
+institutions and nearby hill stations.
+</p>
+</div>
+
+<div class="row g-4">
+<div class="col-md-3 col-6">
+<div class="info-card">
+<div class="info-icon"><i class="bi bi-car-front"></i></div>
+<h4>Road Trip</h4>
+<p>Comfortable journey from Bareilly to Dehradun.</p>
+</div>
+</div>
+<div class="col-md-3 col-6">
+<div class="info-card">
+<div class="info-icon"><i class="bi bi-water"></i></div>
+<h4>Waterfalls</h4>
+<p>Explore Sahastradhara and beautiful waterfalls.</p>
+</div>
+</div>
+<div class="col-md-3 col-6">
+<div class="info-card">
+<div class="info-icon"><i class="bi bi-tree"></i></div>
+<h4>Nature</h4>
+<p>Beautiful valleys, forests and gardens.</p>
+</div>
+</div>
+<div class="col-md-3 col-6">
+<div class="info-card">
+<div class="info-icon"><i class="bi bi-camera"></i></div>
+<h4>Adventure</h4>
+<p>Explore caves, trekking and nearby hill stations.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ROUTE -->
+<section class="section-padding bg-light-green" id="route">
+<div class="container">
+<div class="row align-items-center g-5">
+
+<div class="col-lg-5">
+<div class="section-subtitle">Travel Route</div>
+<h2 class="section-title">Bareilly To Dehradun</h2>
+<p class="section-desc">
+A convenient road journey through Uttar Pradesh and
+Uttarakhand. The exact route and travel time depend on
+traffic and road conditions.
+</p>
+
+<div class="route-box mt-4">
+<div class="route-line">
+<h5>Bareilly</h5>
+<p>Starting point of your journey.</p>
+</div>
+<div class="route-line">
+<h5>Rampur / Moradabad</h5>
+<p>Highway journey and refreshments.</p>
+</div>
+<div class="route-line">
+<h5>Najibabad / Haridwar region</h5>
+<p>Continue towards the Dehradun region.</p>
+</div>
+<div class="route-line">
+<h5>Dehradun</h5>
+<p>Reach your destination and start sightseeing.</p>
+</div>
+</div>
+
+<a href="https://www.google.com/maps/dir/Bareilly/Dehradun/" target="_blank" class="btn btn-main mt-4">
+Get Directions <i class="bi bi-arrow-right"></i>
+</a>
+</div>
+
+<div class="col-lg-7">
+<div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow">
+<iframe
+src="https://www.google.com/maps?q=Bareilly+to+Dehradun&output=embed"
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- TOURIST PLACES -->
+<section class="section-padding" id="places">
+<div class="container">
+
+<div class="text-center mb-5">
+<div class="section-subtitle">Explore Dehradun</div>
+<h2 class="section-title">Top Tourist Places To Visit</h2>
+<p class="section-desc mx-auto">
+Discover the most popular tourist attractions in and around Dehradun.
+</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=85" alt="Robbers Cave">
+<div class="card-body">
+<h4>Robber's Cave</h4>
+<p>A natural river cave surrounded by rocky formations. A popular picnic and sightseeing destination.</p>
+<a href="https://www.google.com/maps/search/Robbers+Cave+Dehradun" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=800&q=85" alt="Sahastradhara">
+<div class="card-body">
+<h4>Sahastradhara</h4>
+<p>Famous for waterfalls, natural pools and beautiful surroundings.</p>
+<a href="https://www.google.com/maps/search/Sahastradhara+Dehradun" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=85" alt="Mussoorie">
+<div class="card-body">
+<h4>Mussoorie</h4>
+<p>Beautiful hill station famous for mountain views, Mall Road and scenic landscapes.</p>
+<a href="https://www.google.com/maps/search/Mussoorie" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=85" alt="Forest Research Institute">
+<div class="card-body">
+<h4>Forest Research Institute</h4>
+<p>Explore the grand colonial-style building, museum and beautiful green campus.</p>
+<a href="https://www.google.com/maps/search/Forest+Research+Institute+Dehradun" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85" alt="Lachhiwala">
+<div class="card-body">
+<h4>Lachhiwala Nature Park</h4>
+<p>Green surroundings, nature trails and water pools. Check current access and operating status.</p>
+<a href="https://www.google.com/maps/search/Lachhiwala+Nature+Park" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card travel-card">
+<img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=85" alt="Tapkeshwar Temple">
+<div class="card-body">
+<h4>Tapkeshwar Temple</h4>
+<p>A famous Shiva temple located near a natural cave and seasonal water stream.</p>
+<a href="https://www.google.com/maps/search/Tapkeshwar+Temple+Dehradun" target="_blank" class="text-success fw-bold text-decoration-none">Explore Location <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ITINERARY -->
+<section class="section-padding bg-light-green" id="itinerary">
+<div class="container">
+
+<div class="text-center mb-5">
+<div class="section-subtitle">Your Travel Schedule</div>
+<h2 class="section-title">4 Days / 3 Nights Itinerary</h2>
+<p class="section-desc mx-auto">A comfortable travel plan from Bareilly to Dehradun.</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<div class="itinerary-card">
+<span class="day-number">DAY 01</span>
+<h4>Bareilly To Dehradun</h4>
+<p>Start early from Bareilly. Reach Dehradun, check into your hotel and explore the city in the evening.</p>
+<ul>
+<li>Approx. 280 km (route dependent)</li>
+<li>Hotel check-in</li>
+<li>Evening local sightseeing</li>
+<li>Overnight: Dehradun</li>
+</ul>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="itinerary-card">
+<span class="day-number">DAY 02</span>
+<h4>Explore Dehradun</h4>
+<p>Enjoy a full day exploring famous tourist attractions.</p>
+<ul>
+<li>Robber's Cave</li>
+<li>Sahastradhara</li>
+<li>Tapkeshwar Temple</li>
+<li>Forest Research Institute</li>
+<li>Overnight: Dehradun</li>
+</ul>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="itinerary-card">
+<span class="day-number">DAY 03</span>
+<h4>Mussoorie Day Trip</h4>
+<p>Enjoy the beautiful hill station of Mussoorie and its surrounding attractions.</p>
+<ul>
+<li>Mussoorie Mall Road</li>
+<li>Gun Hill (subject to operation)</li>
+<li>Kempty Falls (check access)</li>
+<li>Scenic mountain viewpoints</li>
+<li>Overnight: Dehradun</li>
+</ul>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="itinerary-card">
+<span class="day-number">DAY 04</span>
+<h4>Return To Bareilly</h4>
+<p>Enjoy breakfast, check out from the hotel and start your return journey.</p>
+<ul>
+<li>Breakfast and checkout</li>
+<li>Drive towards Bareilly</li>
+<li>Refreshment breaks</li>
+<li>Trip completed</li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- NEARBY PLACES -->
+<section class="section-padding">
+<div class="container">
+<div class="text-center mb-5">
+<div class="section-subtitle">More To Explore</div>
+<h2 class="section-title">Nearby Destinations</h2>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="travel-card card">
+<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=85" alt="Rishikesh">
+<div class="card-body">
+<h4>Rishikesh</h4>
+<p>Known for Ganga Aarti, yoga, river rafting and adventure activities.</p>
+<a href="https://www.google.com/maps/search/Rishikesh" target="_blank" class="text-success fw-bold text-decoration-none">Explore <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="travel-card card">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="Chakrata">
+<div class="card-body">
+<h4>Chakrata</h4>
+<p>A peaceful hill destination with forest trails and mountain scenery.</p>
+<a href="https://www.google.com/maps/search/Chakrata" target="_blank" class="text-success fw-bold text-decoration-none">Explore <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="travel-card card">
+<img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=85" alt="Dhanaulti">
+<div class="card-body">
+<h4>Dhanaulti</h4>
+<p>Beautiful mountain destination with forest views and peaceful surroundings.</p>
+<a href="https://www.google.com/maps/search/Dhanaulti" target="_blank" class="text-success fw-bold text-decoration-none">Explore <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- BUDGET -->
+<section class="section-padding" id="budget">
+<div class="container">
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+<div class="section-subtitle">Trip Cost Estimation</div>
+<h2 class="section-title">Dehradun Trip Budget</h2>
+<p class="section-desc">
+Estimated cost for two people travelling by their own car
+for four days and three nights.
+</p>
+
+<div class="budget-card mt-4">
+<div class="budget-row"><span>Fuel</span><strong>₹3,500 – 5,000</strong></div>
+<div class="budget-row"><span>Hotel (3 Nights)</span><strong>₹4,500 – 7,500</strong></div>
+<div class="budget-row"><span>Food</span><strong>₹2,500 – 3,500</strong></div>
+<div class="budget-row"><span>Parking / Activities</span><strong>₹1,000 – 2,000</strong></div>
+<div class="budget-row"><span>Miscellaneous</span><strong>₹1,000</strong></div>
+
+<div class="d-flex justify-content-between align-items-center mt-4">
+<strong>Total Estimated</strong>
+<span class="budget-total">₹12.5K – 19K</span>
+</div>
+<p class="small text-muted mt-3 mb-0">Indicative estimates, not live quotations. Mussoorie activities and shopping may cost extra.</p>
+</div>
+</div>
+
+<div class="col-lg-6">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" class="img-fluid rounded-4 shadow" alt="Uttarakhand mountain scenery">
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- BEST TIME -->
+<section class="section-padding bg-light-green">
+<div class="container">
+
+<div class="text-center mb-5">
+<div class="section-subtitle">Travel Season</div>
+<h2 class="section-title">Best Time To Visit Dehradun</h2>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-3 col-6">
+<div class="season-card">
+<i class="bi bi-flower1 fs-2 text-success"></i>
+<h5 class="mt-3">March – June</h5>
+<p>Pleasant sightseeing weather, although afternoons can be warm.</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="season-card">
+<i class="bi bi-cloud-rain fs-2 text-primary"></i>
+<h5 class="mt-3">July – August</h5>
+<p>Monsoon season. Heavy rain and landslide risks in nearby hills.</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="season-card">
+<i class="bi bi-sun fs-2 text-warning"></i>
+<h5 class="mt-3">September – November</h5>
+<p>Good season for outdoor sightseeing and scenic drives.</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="season-card">
+<i class="bi bi-snow2 fs-2 text-info"></i>
+<h5 class="mt-3">December – February</h5>
+<p>Cool winter weather. Carry warm clothing.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- TRAVEL TIPS -->
+<section class="section-padding">
+<div class="container">
+<div class="row g-5">
+
+<div class="col-lg-5">
+<div class="section-subtitle">Travel Essentials</div>
+<h2 class="section-title">Important Travel Tips</h2>
+<p class="section-desc">Make your journey comfortable and safe with these simple tips.</p>
+</div>
+
+<div class="col-lg-7">
+<div class="row g-3">
+<div class="col-6">
+<div class="info-card">
+<i class="bi bi-car-front fs-3 text-success"></i>
+<h5 class="mt-3">Vehicle Check</h5>
+<p>Check tyres, brakes, engine and documents.</p>
+</div>
+</div>
+<div class="col-6">
+<div class="info-card">
+<i class="bi bi-backpack fs-3 text-success"></i>
+<h5 class="mt-3">Clothing</h5>
+<p>Carry comfortable clothes and a jacket.</p>
+</div>
+</div>
+<div class="col-6">
+<div class="info-card">
+<i class="bi bi-cash fs-3 text-success"></i>
+<h5 class="mt-3">Cash</h5>
+<p>Carry some cash for small shops and parking.</p>
+</div>
+</div>
+<div class="col-6">
+<div class="info-card">
+<i class="bi bi-shield-check fs-3 text-success"></i>
+<h5 class="mt-3">Safety</h5>
+<p>Check weather and road conditions before travelling.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="container mb-5" id="contact">
+<div class="cta-section text-center">
+<h2 class="display-5 mb-3">Ready For Your Dehradun Journey?</h2>
+<p class="text-white-50 mb-4">
+Start planning your road trip from Bareilly and explore
+the beautiful destinations of Uttarakhand.
+</p>
+<a href="https://www.google.com/maps/dir/Bareilly/Dehradun/" target="_blank" class="btn btn-light px-4 py-3 fw-bold">
+Get Driving Directions <i class="bi bi-arrow-right"></i>
+</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row g-4">
+
+<div class="col-lg-5">
+<h3 class="text-white">Himalayan.Trips</h3>
+<p class="mt-3">Your travel companion for discovering the beautiful destinations of Uttarakhand.</p>
+</div>
+
+<div class="col-lg-3">
+<h5>Quick Links</h5>
+<p class="mt-3"><a href="#overview">Overview</a></p>
+<p><a href="#places">Tourist Places</a></p>
+<p><a href="#itinerary">Itinerary</a></p>
+<p><a href="#budget">Budget</a></p>
+</div>
+
+<div class="col-lg-4">
+<h5>Useful Links</h5>
+<p class="mt-3"><a href="https://uttarakhandtourism.gov.in/" target="_blank">Uttarakhand Tourism</a></p>
+<p><a href="https://dehradun.nic.in/" target="_blank">Dehradun District Administration</a></p>
+<p><a href="https://www.google.com/maps" target="_blank">Google Maps</a></p>
+</div>
+
+</div>
+
+<hr class="border-secondary mt-4">
+
+<div class="text-center pt-2">
+<p class="mb-0">© 2026 Himalayan Trips. Travel responsibly.</p>
+</div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
